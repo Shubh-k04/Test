@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang='en'>
+<head>
+  <meta charset='UTF-8' />
+  <meta name='viewport' content='width=device-width, initial-scale=1' />
+  <title>Festive Year-End Dashboard + IQE Game</title>
+  <style>
+    :root {
+      --brand: #3A7BD5; --brand-2: #00d2ff; --ink: #14213d; --bg: #0b1324; --card: #111a33;
+      --accent: #f9a825; --good: #34c759; --warn: #ff9f0a; --danger: #ff3b30;
+      --xmas-red: #e53935; --xmas-green: #2e7d32; --gold: #ffd54f;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+      color: #e6edf7; background:
+      radial-gradient(1200px 600px at 20% -10%, rgba(58,123,213,0.25), transparent),
+      radial-gradient(1200px 600px at 80% -10%, rgba(0,210,255,0.25), transparent),
+      linear-gradient(180deg, var(--bg), #040910);
+      overflow-x:hidden; }
+    header { position: sticky; top: 0; z-index: 1000; backdrop-filter: saturate(160%) blur(6px);
+      background: rgba(8, 14, 30, 0.7); border-bottom: 1px solid rgba(255,255,255,0.06); }
+    .nav { display: flex; align-items: center; justify-content: space-between; max-width: 1100px; margin: 0 auto; padding: 12px 20px; }
+    .logo { font-weight: 700; letter-spacing: 0.3px; }
+    .logo span { color: var(--brand-2); }
+    nav a { color: #bcd0ff; text-decoration: none; margin: 0 12px; font-weight: 600; }
+    nav a:hover { color: white; }
+    .hero { max-width: 1100px; margin: 24px auto; padding: 24px 20px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 24px; }
+    .hero-card { background: linear-gradient(180deg, rgba(255,255,255,0.05), rgba(255,255,255,0.02)); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 24px; box-shadow: 0 10px 30px rgba(0,0,0,0.35); }
+    .festive-banner { position: relative; overflow: hidden; border-radius: 16px; padding: 24px; background: linear-gradient(135deg, rgba(229,57,53,0.35), rgba(46,125,50,0.35)); border: 1px solid rgba(255,255,255,0.12); }
+    .festive-title { margin: 0; font-size: 30px; font-weight: 900; letter-spacing: 0.5px; }
+    .festive-sub { color: #ffd8a6; margin: 8px 0 0; }
+    .badges { display:flex; gap:10px; margin-top:12px; }
+    .badge { padding:6px 10px; border-radius:16px; background: rgba(255,255,255,0.12); border:1px solid rgba(255,255,255,0.18); font-weight:700; }
+    .badge.xmas { background: linear-gradient(90deg, var(--xmas-red), var(--xmas-green)); color:white; }
+    .badge.newyear { background: linear-gradient(90deg, var(--gold), #ff6f00); color:#121212; }
+    .cta { margin-top: 14px; display:flex; gap:10px; }
+    .btn { background: linear-gradient(90deg, var(--brand), var(--brand-2)); color: white; border: none; border-radius: 10px; padding: 10px 16px; font-weight: 700; cursor: pointer; box-shadow: 0 6px 16px rgba(0,0,0,0.35); }
+    .btn.secondary { background: #1a2748; border: 1px solid rgba(255,255,255,0.1); color: #c6d6ff; }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .card { background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 16px; }
+    .metric { display: flex; align-items: center; justify-content: space-between; }
+    .metric h3 { margin: 0; font-size: 14px; color: #c6d6ff; }
+    .metric .value { font-size: 24px; font-weight: 800; }
+    .spark { height: 40px; width: 100%; background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)); border-radius: 8px; overflow: hidden; position: relative; }
+    .spark .bar { position: absolute; bottom: 0; left: 0; height: 100%; background: linear-gradient(90deg, var(--brand), var(--brand-2)); }
+    .section { max-width: 1100px; margin: 24px auto; padding: 0 20px; }
+    .section h2 { margin: 0 0 12px; font-size: 20px; }
+    .timeline { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .tile { background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 16px; }
+    .progress-ring { width: 120px; height: 120px; border-radius: 50%; background: conic-gradient(var(--good) var(--p), #1b2748 0); display: grid; place-items: center; color: #e6edf7; font-weight: 800; }
+    .ring-wrap { display: flex; align-items: center; gap: 12px; }
+    .photo-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; }
+    .photo-grid div { padding: 28px; border-radius: 10px; background: linear-gradient(180deg, rgba(255,255,255,0.06), rgba(255,255,255,0.02)); border: 1px solid rgba(255,255,255,0.08); text-align: center; color: #c6d6ff; }
+    .roadmap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+    .step { background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 14px; padding: 14px; }
+    .cta-box { background: linear-gradient(90deg, #1a2748, #0e1833); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 18px; display: flex; align-items: center; justify-content: space-between; }
+    .game { display: grid; grid-template-columns: 1.1fr 1fr; gap: 16px; }
+    .quiz, .leaderboard { background: var(--card); border: 1px solid rgba(255,255,255,0.08); border-radius: 16px; padding: 16px; }
+    .q { margin-bottom: 14px; }
+    .q p { margin: 0 0 8px; font-weight: 600; }
+    .q label { display: block; margin: 6px 0; cursor: pointer; }
+    .result { margin-top: 12px; font-weight: 700; }
+    .name-row { display: flex; gap: 10px; align-items: center; margin-top: 12px; }
+    input[type=text] { padding: 8px 10px; border-radius: 8px; border: 1px solid rgba(255,255,255,0.16); background: #0e1833; color: #e6edf7; }
+    .lb-item { display: flex; justify-content: space-between; padding: 8px 6px; border-bottom: 1px dashed rgba(255,255,255,0.08); }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+      .grid { grid-template-columns: repeat(2, 1fr); }
+      .timeline { grid-template-columns: 1fr; }
+      .photo-grid { grid-template-columns: repeat(2, 1fr); }
+      .roadmap { grid-template-columns: repeat(2, 1fr); }
+      .game { grid-template-columns: 1fr; }
+    }
+    /* Snowflakes */
+    .snowflake { position: fixed; top: -10px; font-size: 18px; color: #ffffffaa; animation: fall linear infinite; }
+    @keyframes fall { to { transform: translateY(110vh) translateX(20px); opacity: 0.6; } }
+    canvas#confetti { position: fixed; inset: 0; pointer-events: none; z-index: 999; }
+
+    /* Countdown styles */
+    .countdown {
+      margin-top: 12px; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; align-items: center;
+    }
+    .cd-box { background: rgba(0,0,0,0.35); border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; padding: 10px; text-align: center; }
+    .cd-val { font-size: 26px; font-weight: 900; }
+    .cd-lbl { font-size: 12px; color: #ffd8a6; }
+    .cd-title { margin-top: 10px; color: #ffd8a6; font-weight: 700; }
+  </style>
+</head>
+<body>
+  <canvas id='confetti'></canvas>
+
+  <header>
+    <div class='nav'>
+      <div class='logo'>IQE <span>Year‑End</span> Dashboard</div>
+      <nav>
+        <a href='#dashboard'>Dashboard</a>
+        <a href='#game'>IQE Game</a>
+        <a href='#leaderboard'>Leaderboard</a>
+        <a href='#feedback'>Feedback</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Festive Banner -->
+  <section class='section'>
+    <div class='festive-banner'>
+      <h1 class='festive-title'>Happy New Year & Merry Christmas!</h1>
+      <p class='festive-sub'>Wishing you joy, sparkle, and success—let's celebrate our IQE milestones and gear up for a stellar 2026.</p>
+      <div class='badges'>
+        <span class='badge xmas'>Christmas Cheer ✨</span>
+        <span class='badge newyear'>New Year Vibes 🎉</span>
+      </div>
+      <div class='cta'>
+        <button class='btn' id='burstConfetti'>Celebrate Now</button>
+        <button class='btn secondary' id='toggleSnow'>Toggle Snow</button>
+      </div>
+      <div class='cd-title' id='cdTitle'>Countdown to Christmas</div>
+      <div class='countdown'>
+        <div class='cd-box'><div class='cd-val' id='cdDays'>00</div><div class='cd-lbl'>Days</div></div>
+        <div class='cd-box'><div class='cd-val' id='cdHours'>00</div><div class='cd-lbl'>Hours</div></div>
+        <div class='cd-box'><div class='cd-val' id='cdMins'>00</div><div class='cd-lbl'>Minutes</div></div>
+        <div class='cd-box'><div class='cd-val' id='cdSecs'>00</div><div class='cd-lbl'>Seconds</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Hero / Intro -->
+  <section class='hero' id='dashboard'>
+    <div class='hero-card'>
+      <h2>2025 at a Glance</h2>
+      <p>Celebrating milestones and shaping the future of Intelligent Quality Engineering. Quick stats, top moments, innovation highlights—and a fun IQE game to close the year!</p>
+      <div class='cta'>
+        <button class='btn' onclick="document.querySelector('#game').scrollIntoView({behavior:'smooth'})">Play the IQE Game</button>
+        <button class='btn secondary' onclick="document.querySelector('#leaderboard').scrollIntoView({behavior:'smooth'})">View Leaderboard</button>
+      </div>
+    </div>
+    <div class='hero-card'>
+      <div class='grid' id='metricGrid'></div>
+    </div>
+  </section>
+
+  <!-- Top Moments / Timeline -->
+  <section class='section'>
+    <h2>Top Moments & Milestones</h2>
+    <div class='timeline' id='timeline'></div>
+  </section>
+
+  <!-- Innovation & Impact -->
+  <section class='section'>
+    <h2>Innovation & Impact</h2>
+    <div class='tile'>
+      <div class='ring-wrap'>
+        <div class='progress-ring' style='--p:0turn' id='adoptionRing'><span id='adoptionPct'>0%</span></div>
+        <div>
+          <strong>AI‑Driven QE Adoption</strong>
+          <p id='adoptionCopy' style='color:#c6d6ff;'>Adoption of agentic workflows across teams.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- People & Culture -->
+  <section class='section'>
+    <h2>People & Culture</h2>
+    <div class='photo-grid' id='photos'></div>
+  </section>
+
+  <!-- Looking Ahead -->
+  <section class='section'>
+    <h2>Looking Ahead to 2026</h2>
+    <div class='roadmap' id='roadmap'></div>
+    <div class='cta-box' style='margin-top:12px;'>
+      <div>
+        <strong>Join the journey.</strong>
+        <p style='color:#c6d6ff; margin:6px 0 0;'>Pilot more agentic QE workflows and help us set a new benchmark for quality.</p>
+      </div>
+      <button class='btn' onclick="alert('Thanks for your interest! We will reach out with pilot details.')">I’m In</button>
+    </div>
+  </section>
+
+  <!-- IQE Game -->
+  <section class='section game' id='game'>
+    <div class='quiz'>
+      <h2>IQE Quiz Challenge</h2>
+      <p style='color:#c6d6ff;'>Test your knowledge of Intelligent Quality Engineering. Score 4+ to earn the <strong>QE Champion</strong> badge.</p>
+      <div id='quizForm'></div>
+      <button class='btn' id='submitQuiz'>Submit Answers</button>
+      <div class='result' id='quizResult'></div>
+      <div class='name-row'>
+        <input type='text' id='playerName' placeholder='Your name' />
+        <button class='btn secondary' id='saveScore' disabled>Save to Leaderboard</button>
+      </div>
+    </div>
+    <div class='leaderboard' id='leaderboard'>
+      <h2>Leaderboard</h2>
+      <div id='lbItems'></div>
+    </div>
+  </section>
+
+  <!-- Feedback -->
+  <section class='section' id='feedback'>
+    <h2>Feedback</h2>
+    <div class='tile'>
+      <p style='color:#c6d6ff;'>Tell us what you loved and what we can improve. Your inputs help us design smarter, more engaging experiences.</p>
+      <div class='name-row'>
+        <input type='text' id='feedbackText' placeholder='Share your feedback…' />
+        <!-- Enhanced: opens email client (Outlook) with feedback body -->
+        <button class='btn secondary' onclick="window.open('mailto:?subject=' + encodeURIComponent('IQE Feedback') + '&body=' + encodeURIComponent(document.getElementById('feedbackText').value))">Submit</button>
+      </div>
+    </div>
+  </section>
+
+  <footer class='section' style='text-align:center; color:#9fb4e6;'>
+    <p>© 2025 IQE | Festive microsite with Dashboard + Game + Celebrations. Best viewed in a browser.</p>
+  </footer>
+
+  <script>
+    // ---------------- Confetti & Snow ----------------
+    const confettiCanvas = document.getElementById('confetti');
+    const ctx = confettiCanvas.getContext('2d');
+    let confettiPieces = []; let running = false;
+    const resize = () => { confettiCanvas.width = innerWidth; confettiCanvas.height = innerHeight; };
+    window.addEventListener('resize', resize); resize();
+    function spawnConfetti(n=180) {
+      for (let i=0;i<n;i++) {
+        confettiPieces.push({
+          x: Math.random()*innerWidth,
+          y: Math.random()*-innerHeight,
+          w: 6+Math.random()*8,
+          h: 6+Math.random()*8,
+          color: ['#ffd54f','#ff3b30','#34c759','#00d2ff','#e53935','#2e7d32'][Math.floor(Math.random()*6)],
+          vy: 2+Math.random()*4,
+          vx: -2+Math.random()*4,
+          rot: Math.random()*Math.PI,
+          vr: -0.1+Math.random()*0.2,
+        });
+      }
+    }
+    function step() {
+      ctx.clearRect(0,0,confettiCanvas.width, confettiCanvas.height);
+      confettiPieces.forEach(p => {
+        p.x += p.vx; p.y += p.vy; p.rot += p.vr;
+        ctx.save(); ctx.translate(p.x,p.y); ctx.rotate(p.rot);
+        ctx.fillStyle = p.color; ctx.fillRect(-p.w/2,-p.h/2,p.w,p.h); ctx.restore();
+      });
+      confettiPieces = confettiPieces.filter(p => p.y < innerHeight+40);
+      if (running) requestAnimationFrame(step);
+    }
+    document.getElementById('burstConfetti').addEventListener('click', () => {
+      spawnConfetti(240); running = true; step();
+      setTimeout(()=>running=false, 5000);
+    });
+
+    let snowOn = false; let snowInterval;
+    function toggleSnow() {
+      snowOn = !snowOn;
+      if (snowOn) {
+        snowInterval = setInterval(() => {
+          const s = document.createElement('div'); s.className='snowflake'; s.textContent='❄';
+          s.style.left = Math.random()*innerWidth + 'px'; s.style.animationDuration = (6+Math.random()*6)+'s';
+          document.body.appendChild(s);
+          setTimeout(()=>s.remove(), 12000);
+        }, 200);
+      } else { clearInterval(snowInterval); }
+    }
+    document.getElementById('toggleSnow').addEventListener('click', toggleSnow);
+
+    // ---------------- Countdown (Christmas -> New Year) ----------------
+    function nextHoliday() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const christmas = new Date(year, 11, 25, 0, 0, 0); // Dec is month 11
+      const newyear = new Date(year + 1, 0, 1, 0, 0, 0);
+      if (now < christmas) return { label: 'Christmas', target: christmas };
+      return { label: 'New Year', target: newyear };
+    }
+    let holiday = nextHoliday();
+    const cdTitle = document.getElementById('cdTitle');
+    const cdDays = document.getElementById('cdDays');
+    const cdHours = document.getElementById('cdHours');
+    const cdMins = document.getElementById('cdMins');
+    const cdSecs = document.getElementById('cdSecs');
+    function updateCountdown() {
+      const now = new Date();
+      const diff = holiday.target - now;
+      if (diff <= 0) {
+        cdDays.textContent = '00'; cdHours.textContent = '00'; cdMins.textContent = '00'; cdSecs.textContent = '00';
+        cdTitle.textContent = `${holiday.label} is here!`;
+        spawnConfetti(500); running = true; step(); setTimeout(()=>running=false, 7000);
+        // Switch to New Year after Christmas hits
+        if (holiday.label === 'Christmas') { holiday = { label: 'New Year', target: new Date(now.getFullYear()+1,0,1,0,0,0) }; cdTitle.textContent = 'Countdown to New Year'; }
+        return;
+      }
+      const d = Math.floor(diff / (1000*60*60*24));
+      const h = Math.floor((diff / (1000*60*60)) % 24);
+      const m = Math.floor((diff / (1000*60)) % 60);
+      const s = Math.floor((diff / 1000) % 60);
+      cdTitle.textContent = `Countdown to ${holiday.label}`;
+      cdDays.textContent = String(d).padStart(2,'0');
+      cdHours.textContent = String(h).padStart(2,'0');
+      cdMins.textContent = String(m).padStart(2,'0');
+      cdSecs.textContent = String(s).padStart(2,'0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // ---------------- Configurable Data ----------------
+    const metrics = [
+      { title: 'Projects Delivered', value: 128, trend: 0.75 },
+      { title: 'New Clients', value: 22, trend: 0.6 },
+      { title: 'Awards & Recognitions', value: 8, trend: 0.4 },
+      { title: 'Engagement Rate', value: '37%', trend: 0.9 }
+    ];
+    const moments = [
+      { title: 'AI‑Driven Testing Launched', copy: 'Rolled out agentic workflows across 3 squads.', when: 'Q1' },
+      { title: 'QE Playbook v2', copy: 'Updated governance & best practices.', when: 'Q2' },
+      { title: 'Customer Win: Apex Retail', copy: 'Improved release quality, −35% defects.', when: 'Q3' }
+    ];
+    const adoptionPct = 68; // percent
+    const photoPlaceholders = [
+      'Team Offsite 🎉', 'CSR Drive 🤝', 'Hackathon 🚀', 'Awards Night 🏆',
+      'Learning Week 📚', 'Festive Friday ✨', 'Mentor Circles 💬', 'Wellness Day 🌿'
+    ];
+    const roadmapSteps = [
+      { step: 'Pilot 3 new agentic workflows', owner: 'QE Leads' },
+      { step: 'Integrate prod telemetry into tests', owner: 'Platform' },
+      { step: 'Expand explainable AI reviews', owner: 'Architecture' },
+      { step: 'Scale to 6 squads', owner: 'Ops' }
+    ];
+    const quiz = [
+      { q: 'What distinguishes agentic QE from traditional automation?', a: ['Scripted execution only', 'Autonomous decision‑making with integrated tools', 'Manual test design'], correct: 1 },
+      { q: 'Which stage benefits most from defect prevention via agents?', a: ['Production remediation', 'Requirements/design analysis', 'Post‑release patching'], correct: 1 },
+      { q: 'A key risk to manage when adopting AI agents in QE is…', a: ['Increased creativity', 'Context awareness', 'Hallucination in complex systems'], correct: 2 },
+      { q: 'Self‑healing test suites primarily update…', a: ['Team schedules', 'Object locators & API endpoints', 'Hardware configs'], correct: 1 },
+      { q: 'Explainable AI in QE is essential for…', a: ['Faster UI animations', 'Regulatory compliance & trust', 'Lower storage costs'], correct: 1 }
+    ];
+    const defaultLeaderboard = [ { name: 'Priya', score: 5 }, { name: 'Aman', score: 4 }, { name: 'Neha', score: 4 } ];
+
+    // ---------------- Renderers ----------------
+    const metricGrid = document.getElementById('metricGrid');
+    metrics.forEach(m => {
+      const el = document.createElement('div'); el.className = 'card';
+      el.innerHTML = `<div class=\"metric\"><h3>${m.title}</h3><div class=\"value\">${m.value}</div></div>
+                      <div class='spark'><div class='bar' style='width:${Math.round(m.trend*100)}%'></div></div>`;
+      metricGrid.appendChild(el);
+    });
+    const timeline = document.getElementById('timeline');
+    moments.forEach(m => {
+      const t = document.createElement('div'); t.className = 'tile';
+      t.innerHTML = `<strong>${m.title}</strong><p style='color:#c6d6ff; margin:6px 0;'>${m.copy}</p><span style='color:#9fb4e6;'>${m.when}</span>`;
+      timeline.appendChild(t);
+    });
+    const ring = document.getElementById('adoptionRing');
+    ring.style.setProperty('--p', `${adoptionPct/100}turn`);
+    document.getElementById('adoptionPct').textContent = `${adoptionPct}%`;
+    document.getElementById('adoptionCopy').textContent = `Adoption across squads: ${adoptionPct}%`;
+    const photos = document.getElementById('photos');
+    photoPlaceholders.forEach(p => { const ph = document.createElement('div'); ph.textContent = p; photos.appendChild(ph); });
+    const roadmap = document.getElementById('roadmap');
+    roadmapSteps.forEach((r, i) => { const s = document.createElement('div'); s.className = 'step'; s.innerHTML = `<strong>Step ${i+1}</strong><p style='color:#c6d6ff; margin:6px 0;'>${r.step}</p><span style='color:#9fb4e6;'>Owner: ${r.owner}</span>`; roadmap.appendChild(s); });
+
+    // ---------------- Quiz & Leaderboard ----------------
+    const form = document.getElementById('quizForm');
+    quiz.forEach((item, idx) => {
+      const q = document.createElement('div'); q.className = 'q';
+      const opts = item.a.map((opt, i) => `<label><input type='radio' name='q${idx}' value='${i}'> ${opt}</label>`).join('');
+      q.innerHTML = `<p>Q${idx+1}. ${item.q}</p>${opts}`; form.appendChild(q);
+    });
+    const lbKey = 'iqe_lb_2025';
+    const getLB = () => { try { return JSON.parse(localStorage.getItem(lbKey)) || defaultLeaderboard; } catch { return defaultLeaderboard; } };
+    const setLB = (arr) => localStorage.setItem(lbKey, JSON.stringify(arr));
+    const renderLB = () => { const holder = document.getElementById('lbItems'); holder.innerHTML = ''; getLB().sort((a,b) => b.score - a.score).slice(0,10).forEach((row, i) => { const d = document.createElement('div'); d.className = 'lb-item'; d.innerHTML = `<span>#${i+1} ${row.name}</span><span><strong>${row.score}</strong> pts</span>`; holder.appendChild(d); }); };
+    renderLB();
+    const submitBtn = document.getElementById('submitQuiz');
+    const resultBox = document.getElementById('quizResult');
+    const nameInput = document.getElementById('playerName');
+    const saveBtn = document.getElementById('saveScore');
+    submitBtn.addEventListener('click', () => {
+      let score = 0; let answered = 0;
+      quiz.forEach((item, idx) => { const val = document.querySelector(`input[name=q${idx}]:checked`); if (val) { answered++; if (parseInt(val.value,10) === item.correct) score++; } });
+      if (answered < quiz.length) { resultBox.textContent = 'Please answer all questions.'; resultBox.style.color = '#ffcc00'; saveBtn.disabled = true; return; }
+      const badge = score >= 4 ? 'QE Champion 🏅' : 'QE Explorer ✨';
+      resultBox.textContent = `You scored ${score}/${quiz.length}. Badge: ${badge}`;
+      resultBox.style.color = score >= 4 ? '#34c759' : '#9fb4e6';
+      saveBtn.disabled = false; saveBtn.dataset.score = score;
+      // Celebrate on good scores
+      if (score >= 4) { spawnConfetti(300); running = true; step(); setTimeout(()=>running=false, 4000); }
+    });
+    document.getElementById('saveScore').addEventListener('click', () => {
+      const name = (nameInput.value || '').trim(); const s = parseInt(saveBtn.dataset.score || 'NaN', 10);
+      if (!name) { alert('Please enter your name.'); return; } if (isNaN(s)) { alert('Please submit the quiz first.'); return; }
+      const lb = getLB(); lb.push({ name, score: s }); setLB(lb); renderLB();
+      alert('Saved! You are on the leaderboard.'); document.getElementById('leaderboard').scrollIntoView({ behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
